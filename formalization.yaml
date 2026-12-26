@@ -1,0 +1,200 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 proof of exact continuous renewal bounds for Sidon sets, WT-triple barrier, disproof of Carter-O'Bryant-Tao Conjecture 7.1, and Akwei Open Question (i)"
+  description: "Complete Lean 4.36.0 + Mathlib formalization of Nakul Tiruviluamala's Paper 78: universal all-k diameter bounds and all-N cardinality bounds for Sidon sets (Erdos Problem #30) and gamma-Golomb rulers (Theorems A and B); the sharp universal lower bound alpha * beta >= 8/9 and 2 * sqrt(alpha * beta) >= 4*sqrt(2)/3 for every Carter-O'Bryant-Tao Definition 2.1 WT-triple (Theorem D, resolving Conjectures 5.2-5.3); explicit deterministic (K = 1) strong WT-triples disproving Carter-O'Bryant-Tao Conjecture 7.1 Part 1 (x_1 = x_2 = 4*sqrt(2)/3, not (x_1 < x_2)) (Theorem E(1)); the continuous and discrete K-atom symmetric boxcar mixture identities and explicit atomwise-symmetric strong WT-triples disproving Conjecture 7.1 Part 2 under both atomwise and expectation symmetry (x_3 = x_3_exp = 4*sqrt(2)/3, not (x_1 < x_3), not (x_1 < x_3_exp)); and explicit discrete symmetric Hou-Zhao vector-valued smoothing certificates resolving Akwei Open Question (i) affirmatively (gamma*_sym = 2*sqrt(2)/3) (Theorem E(2))."
+  authors:
+    - "Nakul Tiruviluamala"
+  license: "MIT"
+  responsible_maintainers:
+    - "Nakul Tiruviluamala"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B75"
+    - "11B83"
+
+sources:
+  - title: "Exact Continuous Renewal Bounds for Sidon Sets and gamma-Golomb Rulers: Sharp All-N Constants, Uniform Distribution, and Resolution of Two Conjectures of Carter-O'Bryant-Tao"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/erdos30-sidon-lean4/tree/4b5966b1f7ac8be76144d0c7210fc31f345b2877"
+    type: "article"
+    location: "Theorems A, B, D, E(1), and E(2) (Sections 2-5)"
+    relationship: "formalizes"
+    author_endorsement: "authored"
+    note: "Source manuscript (Paper 78, December 2026) and upstream repository for Erdos Problem #30."
+  - title: "On the diameter and distribution of Sidon sets"
+    authors:
+      - "Daniel Carter"
+      - "Kevin O'Bryant"
+      - "Terence Tao"
+    id: "arXiv:2610.36207v1"
+    type: "article"
+    location: "Definition 2.1, Conjectures 5.2-5.3, and Conjecture 7.1 (October 26, 2026)"
+    relationship: "formalizes"
+    note: "Defines WT-triples, poses Conjectures 5.2-5.3 (resolved sharply by theorem_D_wt_triple_lower_bound), and poses Conjecture 7.1 Parts 1 and 2 (both disproved end-to-end by disproof_cot_conj_7_1_part1 and disproof_cot_conj_7_1_part2)."
+  - title: "The limit of vector-valued smoothing for Sidon sets is 2*sqrt(2)/3"
+    authors:
+      - "J. Akwei"
+    type: "article"
+    location: "Theorem 4.4, Section 6.4, and Open Question (i) (preprint, September/October 2026)"
+    relationship: "formalizes"
+    note: "Establishes the 2*sqrt(2)/3 smoothing floor and poses Open Question (i) on whether gamma*_sym = 2*sqrt(2)/3 for discrete symmetric Hou-Zhao certificates (resolved affirmatively by resolution_akwei_open_question_i)."
+  - title: "Erdos Problem #30 (Maximum size h(N) of a Sidon set in {1, ..., N})"
+    authors:
+      - "Paul Erdos"
+      - "Pal Turan"
+    id: "https://www.erdosproblems.com/30"
+    type: "other"
+    location: "https://www.erdosproblems.com/30"
+    relationship: "background"
+    note: "Classical Sidon set problem (J. London Math. Soc. 16 (1941), 212-215)."
+
+related_formalizations:
+  - id: "https://github.com/theslyprofessor/erdos30-sidon-lean4/tree/4b5966b1f7ac8be76144d0c7210fc31f345b2877"
+    relationship: "extends"
+    note: "Extends the author's upstream Lean 4 formalization of Theorems A, B, and the boxcar mixture core with full end-to-end machine-checked proofs of Theorem D (WT-triple barrier), Theorem E(1) (deterministic strong WT-triples and disproof of COT Conjecture 7.1 Part 1), and Theorem E(2) (atomwise-symmetric strong WT-triples, disproof of COT Conjecture 7.1 Part 2, and discrete symmetric Hou-Zhao certificates resolving Akwei Open Question (i))."
+
+status:
+  scope: "Proves all 15 compared declarations in Solution.lean without importing Challenge.lean, using only [propext, Classical.choice, Quot.sound], zero sorry, zero admit, and zero native_decide: Paper 78 Theorems A and B (all-k diameter and all-N cardinality bounds for Sidon sets and gamma-Golomb rulers), Theorem D (sharp universal lower bound alpha * beta >= 8/9 and 2 * sqrt(alpha * beta) >= 4*sqrt(2)/3 for every WT-triple, resolving COT Conjectures 5.2-5.3), Theorem E(1) (explicit deterministic K = 1 strong WT-triple family for L >= 3 and full end-to-end disproof of COT Conjecture 7.1 Part 1: x_1 = x_2 = 4*sqrt(2)/3 and not (x_1 < x_2)), the 5 continuous and discrete K-atom symmetric boxcar mixture declarations, and Theorem E(2) (explicit atomwise-symmetric K-atom boxcar strong WT-triples, full end-to-end disproof of COT Conjecture 7.1 Part 2 under both atomwise and expectation symmetry: x_3 = x_3_exp = 4*sqrt(2)/3, not (x_1 < x_3), not (x_1 < x_3_exp), and explicit discrete symmetric Hou-Zhao certificates proving gamma*_sym = 2*sqrt(2)/3 for Akwei Open Question (i))."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos30.paper78_erdos30_sidon_diameter_end_to_end"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.paper78_gamma_golomb_diameter_end_to_end"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.paper78_erdos30_sidon_end_to_end"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.paper78_gamma_golomb_cardinality_end_to_end"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.theorem_D_wt_triple_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.theorem_E1_deterministic_wt_witness"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.disproof_cot_conj_7_1_part1"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.theorem_E_boxcar_mixture_full"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.theorem_E_discrete_weights_sum_Icc"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.theorem_E_discrete_energy"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.theorem_E_discrete_pointwise_lb"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.theorem_E_discrete_constant_tendsto"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.theorem_E2_symmetric_wt_witness"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.disproof_cot_conj_7_1_part2"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos30.resolution_akwei_open_question_i"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+review:
+  status: "unreviewed"
+  notes: "Not independently peer-reviewed."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "AI agents authored the Lean 4.36.0 modular proof libraries for Paper 78 (Erdos30/RenewalAnalysis.lean, Erdos30/TheoremD.lean, Erdos30/TheoremE1.lean, Erdos30/TheoremE2.lean) extending the author's upstream RenewalKernel and Theorems A/B proofs, plus the Palomar Challenge/Solution/metadata packaging. Nakul Tiruviluamala authored Paper 78, directed the continuous renewal barrier and symmetric boxcar mixture formalization, and audits the final Lean 4.36.0 kernel build, Comparator expression equality, and axiom checks before any publication."

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos30.paper78_erdos30_sidon_diameter_end_to_end",
+    "Erdos30.paper78_gamma_golomb_diameter_end_to_end",
+    "Erdos30.paper78_erdos30_sidon_end_to_end",
+    "Erdos30.paper78_gamma_golomb_cardinality_end_to_end",
+    "Erdos30.theorem_D_wt_triple_lower_bound",
+    "Erdos30.theorem_E1_deterministic_wt_witness",
+    "Erdos30.disproof_cot_conj_7_1_part1",
+    "Erdos30.theorem_E_boxcar_mixture_full",
+    "Erdos30.theorem_E_discrete_weights_sum_Icc",
+    "Erdos30.theorem_E_discrete_energy",
+    "Erdos30.theorem_E_discrete_pointwise_lb",
+    "Erdos30.theorem_E_discrete_constant_tendsto",
+    "Erdos30.theorem_E2_symmetric_wt_witness",
+    "Erdos30.disproof_cot_conj_7_1_part2",
+    "Erdos30.resolution_akwei_open_question_i"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
